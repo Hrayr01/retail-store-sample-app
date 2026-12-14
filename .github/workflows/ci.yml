@@ -1,11 +1,10 @@
-# Checks for pull requests and feature branches. Needs no AWS access.
+# Checks for every push and pull request. Needs no AWS access.
 
 name: CI
 
 on:
   pull_request:
   push:
-    branches-ignore: [main]
 
 permissions:
   contents: read

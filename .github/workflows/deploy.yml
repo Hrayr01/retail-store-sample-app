@@ -35,6 +35,13 @@ jobs:
       run:
         working-directory: infra/ecr
     steps:
+      - name: Check repository variables
+        run: |
+          if [ -z "${{ vars.AWS_ROLE_ARN }}" ] || [ -z "${{ vars.TF_STATE_BUCKET }}" ] || [ -z "${{ vars.AWS_REGION }}" ]; then
+            echo "::error::Set AWS_ROLE_ARN, TF_STATE_BUCKET and AWS_REGION repository variables (see DEPLOYMENT.md)"
+            exit 1
+          fi
+        working-directory: .
       - uses: actions/checkout@v4
       - uses: hashicorp/setup-terraform@v3
         with:
@@ -104,4 +111,5 @@ jobs:
           -backend-config="use_lockfile=true"
       - run: terraform apply -input=false -auto-approve -var="image_tag=${{ github.sha }}"
       - name: Print application URL
-        run: echo "### Application URL: $(terraform output -raw app_url)" >> "$GITHUB_STEP_SUMMARY"
+        run: |
+          echo "### Application URL: $(terraform output -raw app_url)" >> "$GITHUB_STEP_SUMMARY"
