@@ -15,6 +15,8 @@
   </strong>
 </div>
 
+> **Fork note:** this repository deploys the app to AWS ECS Fargate with its own Terraform and GitHub Actions pipeline. See [DEPLOYMENT.md](./DEPLOYMENT.md).
+
 This is a sample application designed to illustrate various concepts related to containers on AWS. It presents a sample retail store application including a product catalog, shopping cart and checkout.
 
 It provides:
@@ -134,12 +136,7 @@ kubectl delete -f https://github.com/aws-containers/retail-store-sample-app/rele
 
 The following options are available to deploy the application using Terraform:
 
-| Name                                             | Description                                                                                                     |
-| ------------------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
-| [Amazon EKS](./terraform/eks/default/)           | Deploys the application to Amazon EKS using other AWS services for dependencies, such as RDS, DynamoDB etc.     |
-| [Amazon EKS (Minimal)](./terraform/eks/minimal/) | Deploys the application to Amazon EKS using in-cluster dependencies instead of RDS, DynamoDB etc.               |
-| [Amazon ECS](./terraform/ecs/default/)           | Deploys the application to Amazon ECS using other AWS services for dependencies, such as RDS, DynamoDB etc.     |
-| [AWS App Runner](./terraform/apprunner/)         | Deploys the application to AWS App Runner using other AWS services for dependencies, such as RDS, DynamoDB etc. |
+See [DEPLOYMENT.md](./DEPLOYMENT.md) for the ECS Fargate deployment used in this fork.
 
 ## Security
 
