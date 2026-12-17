@@ -74,8 +74,18 @@ jobs:
           aws-region: ${{ env.AWS_REGION }}
       - id: ecr
         uses: aws-actions/amazon-ecr-login@v2
+      # Image tags are immutable, so a re-run of the same commit reuses the pushed image
+      - name: Check whether this image already exists
+        id: image
+        run: |
+          if aws ecr describe-images --repository-name "retail-${{ matrix.service }}" --image-ids imageTag="${{ github.sha }}" >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
       - uses: docker/setup-buildx-action@v3
       - name: Build and push (uses the Dockerfile from src/${{ matrix.service }})
+        if: steps.image.outputs.exists == 'false'
         uses: docker/build-push-action@v6
         with:
           context: src/${{ matrix.service }}

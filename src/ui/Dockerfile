@@ -19,7 +19,10 @@ COPY .mvn .mvn
 COPY mvnw .
 COPY pom.xml .
 
-RUN ./mvnw dependency:go-offline -B -q
+# Retried because downloads from Maven Central occasionally fail
+RUN ./mvnw dependency:go-offline -B -q || \
+    (sleep 15 && ./mvnw dependency:go-offline -B -q) || \
+    (sleep 45 && ./mvnw dependency:go-offline -B -q)
 
 COPY ./src ./src
 
