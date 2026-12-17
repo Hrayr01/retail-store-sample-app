@@ -43,6 +43,25 @@ Internet ──► ALB :80 ──► ui ──(ECS Service Connect)──► cat
   * `orders` → `sqs:SendMessage` to its queue only
   * `ui`, `catalog`, `checkout` → no AWS API access at all
 
+## Screenshots
+
+**Deploy pipeline on `main`**
+
+![Deploy pipeline, all jobs green](docs/screenshots/pipeline.png)
+
+**Service health (`/topology`)**: every service is healthy and connected to its AWS backend
+
+![Topology page](docs/screenshots/topology.png)
+
+**Completed order**: passes through `ui`, `carts`, `checkout` and `orders`
+
+![Order confirmation](docs/screenshots/order.png)
+
+**Store**
+
+![Home page](docs/screenshots/home.png)
+![Catalog page](docs/screenshots/catalog.png)
+
 ## First-time setup
 
 1. **AWS:** open CloudFormation → *Create stack* → upload `bootstrap/github-oidc.yaml`
