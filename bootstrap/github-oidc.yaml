@@ -11,6 +11,14 @@ Parameters:
   GitHubRepo:
     Type: String
     Default: retail-store-sample-app
+  GitHubOwnerId:
+    Type: String
+    Default: "191612524"
+    Description: Numeric GitHub owner ID (api.github.com/users/OWNER)
+  GitHubRepoId:
+    Type: String
+    Default: "1496398159"
+    Description: Numeric GitHub repository ID (api.github.com/repos/OWNER/REPO)
   ProjectName:
     Type: String
     Default: retail
@@ -61,9 +69,10 @@ Resources:
             Condition:
               StringEquals:
                 token.actions.githubusercontent.com:aud: sts.amazonaws.com
-              StringLike:
                 # Only workflows running on the main branch of this repo may deploy.
-                token.actions.githubusercontent.com:sub: !Sub "repo:${GitHubOwner}/${GitHubRepo}:ref:refs/heads/main"
+                # Repositories created since mid-2026 use GitHub's immutable subject
+                # format, which includes the numeric owner and repository IDs.
+                token.actions.githubusercontent.com:sub: !Sub "repo:${GitHubOwner}@${GitHubOwnerId}/${GitHubRepo}@${GitHubRepoId}:ref:refs/heads/main"
       Policies:
         - PolicyName: terraform-state
           PolicyDocument:
